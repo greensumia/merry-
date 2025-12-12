@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merry Christmas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+      body {
+        margin: 0;
+        background: #020403; /* Deep, almost black green */
+        color: #e5e7eb;
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+      }
+      h1, h2, button {
+        font-family: 'Playfair Display', serif;
+      }
+      #root {
+        width: 100vw;
+        height: 100vh;
+      }
+      #error-overlay {
+        display: none;
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.9);
+        color: #ff5555;
+        padding: 20px;
+        z-index: 9999;
+        font-family: monospace;
+        white-space: pre-wrap;
+        overflow: auto;
+      }
+      #protocol-warning {
+        display: none;
+        position: fixed;
+        top: 50%; left: 50%; transform: translate(-50%, -50%);
+        background: #333; color: #fff; padding: 2rem;
+        border: 2px solid #f59e0b; border-radius: 8px;
+        z-index: 10000; text-align: center;
+        max-width: 90%;
+      }
+    </style>
+    <!-- Error Handler -->
+    <script>
+      window.addEventListener('error', function(event) {
+        const overlay = document.getElementById('error-overlay');
+        if (overlay) {
+          overlay.style.display = 'block';
+          overlay.innerText += `Error: ${event.message}\nAt: ${event.filename}:${event.lineno}\n\n`;
+        }
+      });
+      window.addEventListener('unhandledrejection', function(event) {
+        const overlay = document.getElementById('error-overlay');
+        if (overlay) {
+          overlay.style.display = 'block';
+          overlay.innerText += `Promise Rejection: ${event.reason}\n\n`;
+        }
+      });
+      window.addEventListener('DOMContentLoaded', () => {
+        if (window.location.protocol === 'file:') {
+            document.getElementById('protocol-warning').style.display = 'block';
+        }
+      });
+    </script>
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.2.0",
+        "react/": "https://esm.sh/react@18.2.0/",
+        "react-dom": "https://esm.sh/react-dom@18.2.0",
+        "react-dom/": "https://esm.sh/react-dom@18.2.0/",
+        "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+        "three": "https://esm.sh/three@0.160.0",
+        "three-stdlib": "https://esm.sh/three-stdlib@2.29.4?external=three",
+        "@react-three/fiber": "https://esm.sh/@react-three/fiber@8.15.14?external=react,react-dom,three",
+        "@react-three/drei": "https://esm.sh/@react-three/drei@9.99.0?external=react,react-dom,three,@react-three/fiber,zustand,leva",
+        "@react-three/postprocessing": "https://esm.sh/@react-three/postprocessing@2.16.0?external=react,react-dom,three,@react-three/fiber",
+        "postprocessing": "https://esm.sh/postprocessing@6.34.1?external=three",
+        "maath": "https://esm.sh/maath@0.10.7?external=three",
+        "uuid": "https://esm.sh/uuid@9.0.1",
+        "zustand": "https://esm.sh/zustand@4.5.0",
+        "zustand/middleware": "https://esm.sh/zustand@4.5.0/middleware",
+        "zustand/vanilla": "https://esm.sh/zustand@4.5.0/vanilla",
+        "zustand/shallow": "https://esm.sh/zustand@4.5.0/shallow",
+        "leva": "https://esm.sh/leva@0.9.35"
+      }
+    }
+    </script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <div id="error-overlay"></div>
+    <div id="protocol-warning">
+      <h2 style="color: #f59e0b; margin-top:0;">⚠️ Local File Protocol Detected</h2>
+      <p>This application uses ES Modules which cannot be loaded directly via <code>file://</code>.</p>
+      <p>Please use a local server (e.g., VS Code Live Server, <code>python -m http.server</code>, or <code>npx serve</code>).</p>
+    </div>
+    <script type="module" src="./index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
